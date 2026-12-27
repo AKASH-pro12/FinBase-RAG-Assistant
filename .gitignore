@@ -1,0 +1,50 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated indexes & private corpus cache (never commit to public Git)
+artifacts/vector_store/
+artifacts/bm25_index.json
+artifacts/bm25_index.pkl
+artifacts/*.tmp
+artifacts/canonical_chunks.jsonl
+artifacts/naive_chunks.jsonl
+artifacts/clause_evidence_index.json
+.cache/
+.private_corpus_bundle/
+
+# Private per-question evaluation logs & dataset (hosted in private HF corpus)
+artifacts/live_evaluation_phase3.json
+artifacts/live_05_pl_postfix.json
+artifacts/eval_per_question_phase4.json
+artifacts/eval_per_question_phase4_run1.json
+artifacts/eval_phase4_1_targeted.json
+artifacts/eval_phase4_1_targeted_run1_768tok.json
+artifacts/eval_phase4_1_targeted_1536tok_rpd429.json
+artifacts/eval_phase4_1_final_verification.json
+src/evaluation/eval_dataset.json
+
+# Assignment reference files & supplied PDFs (no explicit public redistribution license)
+data/ARTH Task.zip
+data/ARTH – Python Full Stack Developer Assignment Ref Material.pdf
+data/raw_pdfs/*.pdf
+
+# Streamlit & IDE
+.streamlit/secrets.toml
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

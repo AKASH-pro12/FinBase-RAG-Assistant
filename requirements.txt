@@ -1,0 +1,25 @@
+# CPU-only PyTorch index keeps local and Streamlit Cloud installs lightweight (~180 MB vs ~2.5 GB CUDA)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2.0
+
+# PDF extraction & table parsing
+pymupdf>=1.24.0
+pdfplumber>=0.11.0
+
+# Lightweight LangChain primitives (no heavy langchain-community bloat)
+langchain-core>=0.3.0
+langchain-text-splitters>=0.3.0
+langchain-groq>=0.2.0
+groq>=0.11.0
+
+# Embeddings, vector store & lexical retrieval
+sentence-transformers>=3.0.0
+chromadb>=0.5.0
+rank-bm25>=0.2.2
+
+# App UI, config, private corpus & testing
+streamlit>=1.38.0
+huggingface-hub>=0.25.0
+python-dotenv>=1.0.1
+pydantic>=2.7.0
+pytest>=8.0.0

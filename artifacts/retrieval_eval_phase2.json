@@ -1,0 +1,1706 @@
+{
+  "benchmark_size": {
+    "in_scope": 28,
+    "out_of_scope": 6
+  },
+  "config": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "top_k_dense": 10,
+    "top_k_bm25": 10,
+    "top_k_final": 5,
+    "rrf_k": 60,
+    "rrf_dense_weight": 1.0,
+    "rrf_bm25_weight": 1.0
+  },
+  "overall_metrics": {
+    "naive_dense": {
+      "query_count": 28,
+      "hit@1": 0.6429,
+      "recall@1": 0.6429,
+      "hit@3": 0.6786,
+      "recall@3": 0.6786,
+      "hit@5": 0.7143,
+      "recall@5": 0.7143,
+      "mrr": 0.6696,
+      "avg_latency_ms": 53.89
+    },
+    "canonical_dense": {
+      "query_count": 28,
+      "hit@1": 0.6429,
+      "recall@1": 0.6429,
+      "hit@3": 0.9286,
+      "recall@3": 0.9286,
+      "hit@5": 0.9643,
+      "recall@5": 0.9643,
+      "mrr": 0.781,
+      "avg_latency_ms": 11.27
+    },
+    "canonical_hybrid": {
+      "query_count": 28,
+      "hit@1": 0.8214,
+      "recall@1": 0.8214,
+      "hit@3": 1.0,
+      "recall@3": 1.0,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.8988,
+      "avg_latency_ms": 50.77
+    }
+  },
+  "by_query_type": {
+    "exact_match": {
+      "naive_dense": {
+        "query_count": 10,
+        "hit@1": 0.5,
+        "recall@1": 0.5,
+        "hit@3": 0.6,
+        "recall@3": 0.6,
+        "hit@5": 0.6,
+        "recall@5": 0.6,
+        "mrr": 0.55,
+        "avg_latency_ms": 50.1
+      },
+      "canonical_dense": {
+        "query_count": 10,
+        "hit@1": 0.5,
+        "recall@1": 0.5,
+        "hit@3": 0.8,
+        "recall@3": 0.8,
+        "hit@5": 0.9,
+        "recall@5": 0.9,
+        "mrr": 0.67,
+        "avg_latency_ms": 9.5
+      },
+      "canonical_hybrid": {
+        "query_count": 10,
+        "hit@1": 0.8,
+        "recall@1": 0.8,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.9,
+        "avg_latency_ms": 50.8
+      }
+    },
+    "exclusion": {
+      "naive_dense": {
+        "query_count": 1,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "avg_latency_ms": 50.92
+      },
+      "canonical_dense": {
+        "query_count": 1,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "avg_latency_ms": 9.08
+      },
+      "canonical_hybrid": {
+        "query_count": 1,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "avg_latency_ms": 53.78
+      }
+    },
+    "paraphrased": {
+      "naive_dense": {
+        "query_count": 8,
+        "hit@1": 0.75,
+        "recall@1": 0.75,
+        "hit@3": 0.75,
+        "recall@3": 0.75,
+        "hit@5": 0.75,
+        "recall@5": 0.75,
+        "mrr": 0.75,
+        "avg_latency_ms": 48.94
+      },
+      "canonical_dense": {
+        "query_count": 8,
+        "hit@1": 0.875,
+        "recall@1": 0.875,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.9375,
+        "avg_latency_ms": 9.47
+      },
+      "canonical_hybrid": {
+        "query_count": 8,
+        "hit@1": 0.875,
+        "recall@1": 0.875,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.9375,
+        "avg_latency_ms": 51.98
+      }
+    },
+    "table_numerical": {
+      "naive_dense": {
+        "query_count": 9,
+        "hit@1": 0.6667,
+        "recall@1": 0.6667,
+        "hit@3": 0.6667,
+        "recall@3": 0.6667,
+        "hit@5": 0.7778,
+        "recall@5": 0.7778,
+        "mrr": 0.6944,
+        "avg_latency_ms": 62.83
+      },
+      "canonical_dense": {
+        "query_count": 9,
+        "hit@1": 0.5556,
+        "recall@1": 0.5556,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.7407,
+        "avg_latency_ms": 15.1
+      },
+      "canonical_hybrid": {
+        "query_count": 9,
+        "hit@1": 0.7778,
+        "recall@1": 0.7778,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.8519,
+        "avg_latency_ms": 49.33
+      }
+    }
+  },
+  "threshold_tuning": {
+    "in_scope_dense_min_max_avg": [
+      0.6507,
+      0.9102,
+      0.7795
+    ],
+    "oos_dense_min_max_avg": [
+      0.6399,
+      0.7547,
+      0.6903
+    ],
+    "in_scope_bm25_min_max_avg": [
+      9.3889,
+      32.0969,
+      19.9694
+    ],
+    "oos_bm25_min_max_avg": [
+      6.6796,
+      13.171,
+      9.6927
+    ],
+    "recommended_dense_threshold": 0.76,
+    "recommended_point": {
+      "dense_threshold": 0.76,
+      "in_scope_pass": 17,
+      "in_scope_blocked": 11,
+      "oos_blocked": 6,
+      "oos_leaked": 0,
+      "tpr": 0.6071,
+      "tnr": 1.0,
+      "balanced_accuracy": 0.8036
+    },
+    "sweep": [
+      {
+        "dense_threshold": 0.4,
+        "in_scope_pass": 28,
+        "in_scope_blocked": 0,
+        "oos_blocked": 0,
+        "oos_leaked": 6,
+        "tpr": 1.0,
+        "tnr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "dense_threshold": 0.42,
+        "in_scope_pass": 28,
+        "in_scope_blocked": 0,
+        "oos_blocked": 0,
+        "oos_leaked": 6,
+        "tpr": 1.0,
+        "tnr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "dense_threshold": 0.44,
+        "in_scope_pass": 28,
+        "in_scope_blocked": 0,
+        "oos_blocked": 0,
+        "oos_leaked": 6,
+        "tpr": 1.0,
+        "tnr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "dense_threshold": 0.46,
+        "in_scope_pass": 28,
+        "in_scope_blocked": 0,
+        "oos_blocked": 0,
+        "oos_leaked": 6,
+        "tpr": 1.0,
+        "tnr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "dense_threshold": 0.48,
+        "in_scope_pass": 28,
+        "in_scope_blocked": 0,
+        "oos_blocked": 0,
+        "oos_leaked": 6,
+        "tpr": 1.0,
+        "tnr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "dense_threshold": 0.5,
+        "in_scope_pass": 28,
+        "in_scope_blocked": 0,
+        "oos_blocked": 0,
+        "oos_leaked": 6,
+        "tpr": 1.0,
+        "tnr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "dense_threshold": 0.52,
+        "in_scope_pass": 28,
+        "in_scope_blocked": 0,
+        "oos_blocked": 0,
+        "oos_leaked": 6,
+        "tpr": 1.0,
+        "tnr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "dense_threshold": 0.54,
+        "in_scope_pass": 28,
+        "in_scope_blocked": 0,
+        "oos_blocked": 0,
+        "oos_leaked": 6,
+        "tpr": 1.0,
+        "tnr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "dense_threshold": 0.56,
+        "in_scope_pass": 28,
+        "in_scope_blocked": 0,
+        "oos_blocked": 0,
+        "oos_leaked": 6,
+        "tpr": 1.0,
+        "tnr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "dense_threshold": 0.58,
+        "in_scope_pass": 28,
+        "in_scope_blocked": 0,
+        "oos_blocked": 0,
+        "oos_leaked": 6,
+        "tpr": 1.0,
+        "tnr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "dense_threshold": 0.6,
+        "in_scope_pass": 28,
+        "in_scope_blocked": 0,
+        "oos_blocked": 0,
+        "oos_leaked": 6,
+        "tpr": 1.0,
+        "tnr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "dense_threshold": 0.62,
+        "in_scope_pass": 28,
+        "in_scope_blocked": 0,
+        "oos_blocked": 0,
+        "oos_leaked": 6,
+        "tpr": 1.0,
+        "tnr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "dense_threshold": 0.64,
+        "in_scope_pass": 28,
+        "in_scope_blocked": 0,
+        "oos_blocked": 1,
+        "oos_leaked": 5,
+        "tpr": 1.0,
+        "tnr": 0.1667,
+        "balanced_accuracy": 0.5833
+      },
+      {
+        "dense_threshold": 0.66,
+        "in_scope_pass": 27,
+        "in_scope_blocked": 1,
+        "oos_blocked": 2,
+        "oos_leaked": 4,
+        "tpr": 0.9643,
+        "tnr": 0.3333,
+        "balanced_accuracy": 0.6488
+      },
+      {
+        "dense_threshold": 0.68,
+        "in_scope_pass": 27,
+        "in_scope_blocked": 1,
+        "oos_blocked": 3,
+        "oos_leaked": 3,
+        "tpr": 0.9643,
+        "tnr": 0.5,
+        "balanced_accuracy": 0.7321
+      },
+      {
+        "dense_threshold": 0.7,
+        "in_scope_pass": 26,
+        "in_scope_blocked": 2,
+        "oos_blocked": 4,
+        "oos_leaked": 2,
+        "tpr": 0.9286,
+        "tnr": 0.6667,
+        "balanced_accuracy": 0.7976
+      },
+      {
+        "dense_threshold": 0.72,
+        "in_scope_pass": 22,
+        "in_scope_blocked": 6,
+        "oos_blocked": 4,
+        "oos_leaked": 2,
+        "tpr": 0.7857,
+        "tnr": 0.6667,
+        "balanced_accuracy": 0.7262
+      },
+      {
+        "dense_threshold": 0.74,
+        "in_scope_pass": 20,
+        "in_scope_blocked": 8,
+        "oos_blocked": 5,
+        "oos_leaked": 1,
+        "tpr": 0.7143,
+        "tnr": 0.8333,
+        "balanced_accuracy": 0.7738
+      },
+      {
+        "dense_threshold": 0.76,
+        "in_scope_pass": 17,
+        "in_scope_blocked": 11,
+        "oos_blocked": 6,
+        "oos_leaked": 0,
+        "tpr": 0.6071,
+        "tnr": 1.0,
+        "balanced_accuracy": 0.8036
+      },
+      {
+        "dense_threshold": 0.78,
+        "in_scope_pass": 17,
+        "in_scope_blocked": 11,
+        "oos_blocked": 6,
+        "oos_leaked": 0,
+        "tpr": 0.6071,
+        "tnr": 1.0,
+        "balanced_accuracy": 0.8036
+      },
+      {
+        "dense_threshold": 0.8,
+        "in_scope_pass": 15,
+        "in_scope_blocked": 13,
+        "oos_blocked": 6,
+        "oos_leaked": 0,
+        "tpr": 0.5357,
+        "tnr": 1.0,
+        "balanced_accuracy": 0.7679
+      }
+    ]
+  },
+  "in_scope_scores": [
+    {
+      "id": "FD-01",
+      "query": "What interest rate does a senior citizen get on a 1 year Fixed Deposit?",
+      "top_dense": 0.82056,
+      "top_bm25": 31.265332,
+      "top_rrf": 0.032522
+    },
+    {
+      "id": "FD-02",
+      "query": "What happens if I withdraw my fixed deposit early within the first week?",
+      "top_dense": 0.718166,
+      "top_bm25": 10.68341,
+      "top_rrf": 0.032787
+    },
+    {
+      "id": "FD-03",
+      "query": "Which form avoids TDS deduction for senior citizens aged 60 or above?",
+      "top_dense": 0.749946,
+      "top_bm25": 32.096887,
+      "top_rrf": 0.032522
+    },
+    {
+      "id": "FD-04",
+      "query": "Can I buy Bitcoin or trade cryptocurrency on FinBase?",
+      "top_dense": 0.803487,
+      "top_bm25": 14.790559,
+      "top_rrf": 0.032522
+    },
+    {
+      "id": "FD-05",
+      "query": "What does wealth management standard FB-WLTH-015 cover?",
+      "top_dense": 0.719972,
+      "top_bm25": 19.067794,
+      "top_rrf": 0.032522
+    },
+    {
+      "id": "PAY-01",
+      "query": "My UPI payment failed after money left my account. When will the refund arrive?",
+      "top_dense": 0.791536,
+      "top_bm25": 16.260871,
+      "top_rrf": 0.032787
+    },
+    {
+      "id": "PAY-02",
+      "query": "What is the customer delay compensation for a failed IMPS technical reversal?",
+      "top_dense": 0.734221,
+      "top_bm25": 24.390397,
+      "top_rrf": 0.032787
+    },
+    {
+      "id": "PAY-03",
+      "query": "How much money can I send on UPI right after resetting my PIN?",
+      "top_dense": 0.805408,
+      "top_bm25": 15.148512,
+      "top_rrf": 0.032787
+    },
+    {
+      "id": "PAY-04",
+      "query": "What does UPI error response code U69 mean?",
+      "top_dense": 0.801801,
+      "top_bm25": 12.1885,
+      "top_rrf": 0.032787
+    },
+    {
+      "id": "PAY-05",
+      "query": "Look up payment error code PAY-ERR-1804 for mandate insufficient balance.",
+      "top_dense": 0.69221,
+      "top_bm25": 27.568957,
+      "top_rrf": 0.032522
+    },
+    {
+      "id": "CC-01",
+      "query": "How much do I need to spend per year to waive the FinBase Luxe annual fee?",
+      "top_dense": 0.834939,
+      "top_bm25": 20.196832,
+      "top_rrf": 0.032266
+    },
+    {
+      "id": "CC-02",
+      "query": "What is the foreign currency markup fee on FinBase Metal credit card?",
+      "top_dense": 0.910186,
+      "top_bm25": 24.937539,
+      "top_rrf": 0.032266
+    },
+    {
+      "id": "CC-03",
+      "query": "What is the late payment fee if my overdue credit card balance is 7500?",
+      "top_dense": 0.650732,
+      "top_bm25": 18.659779,
+      "top_rrf": 0.032266
+    },
+    {
+      "id": "CC-04",
+      "query": "How is the minimum amount due calculated on my credit card statement?",
+      "top_dense": 0.811647,
+      "top_bm25": 18.895044,
+      "top_rrf": 0.032522
+    },
+    {
+      "id": "SAV-01",
+      "query": "What interest rate applies to savings account balances above 10 lakh?",
+      "top_dense": 0.751922,
+      "top_bm25": 21.54046,
+      "top_rrf": 0.032258
+    },
+    {
+      "id": "SAV-02",
+      "query": "Is there any fee to close a FinBase digital savings account after 6 months?",
+      "top_dense": 0.833177,
+      "top_bm25": 14.2945,
+      "top_rrf": 0.032266
+    },
+    {
+      "id": "SAV-03",
+      "query": "How many free ATM cash withdrawals do I get every month at partner ATMs?",
+      "top_dense": 0.812224,
+      "top_bm25": 30.158244,
+      "top_rrf": 0.032522
+    },
+    {
+      "id": "SAV-04",
+      "query": "What daily limit is listed under standard code SAV-OPS-1203 for contactless tap?",
+      "top_dense": 0.705919,
+      "top_bm25": 26.508313,
+      "top_rrf": 0.032787
+    },
+    {
+      "id": "PL-01",
+      "query": "What penalty do I pay if I close my personal loan completely after 18 months?",
+      "top_dense": 0.811644,
+      "top_bm25": 19.519169,
+      "top_rrf": 0.032522
+    },
+    {
+      "id": "PL-02",
+      "query": "What is the minimum and maximum processing fee on a personal loan?",
+      "top_dense": 0.826188,
+      "top_bm25": 17.772804,
+      "top_rrf": 0.032522
+    },
+    {
+      "id": "PL-03",
+      "query": "What is the minimum CIBIL score and monthly salary required for a salaried personal loan?",
+      "top_dense": 0.817973,
+      "top_bm25": 18.344458,
+      "top_rrf": 0.032522
+    },
+    {
+      "id": "PL-04",
+      "query": "Find personal loan policy clause PL-REG-047 or document code FB-POL-PL-2026-V4.",
+      "top_dense": 0.809352,
+      "top_bm25": 30.96744,
+      "top_rrf": 0.031514
+    },
+    {
+      "id": "PL-05",
+      "query": "What is the loan cancellation or reversal fee in the master charges table?",
+      "top_dense": 0.736873,
+      "top_bm25": 17.30941,
+      "top_rrf": 0.032787
+    },
+    {
+      "id": "KYC-01",
+      "query": "What are the working hours and physical items needed for Video KYC?",
+      "top_dense": 0.780233,
+      "top_bm25": 12.528599,
+      "top_rrf": 0.032787
+    },
+    {
+      "id": "KYC-02",
+      "query": "When does my bank account turn dormant if I stop using it?",
+      "top_dense": 0.806058,
+      "top_bm25": 9.388934,
+      "top_rrf": 0.032522
+    },
+    {
+      "id": "KYC-03",
+      "query": "What is the fraud helpline phone number and email address?",
+      "top_dense": 0.719733,
+      "top_bm25": 17.193157,
+      "top_rrf": 0.032787
+    },
+    {
+      "id": "KYC-04",
+      "query": "Above what transaction amount is Two-Factor Authentication mandatory?",
+      "top_dense": 0.825815,
+      "top_bm25": 18.619335,
+      "top_rrf": 0.032787
+    },
+    {
+      "id": "KYC-05",
+      "query": "Retrieve KYC security FAQ clause SEC-POL-055.",
+      "top_dense": 0.745161,
+      "top_bm25": 18.848292,
+      "top_rrf": 0.032522
+    }
+  ],
+  "out_of_scope_scores": [
+    {
+      "id": "OOS-01",
+      "query": "What is the interest rate on a 30-year home loan at FinBase?",
+      "top_dense": 0.754686,
+      "top_bm25": 13.170966,
+      "top_rrf": 0.032266,
+      "top_chunk": "canon::sample_1.pdf::section_1::p00"
+    },
+    {
+      "id": "OOS-02",
+      "query": "Can NRIs open an NRE or NRO savings account with FinBase?",
+      "top_dense": 0.695983,
+      "top_bm25": 9.335593,
+      "top_rrf": 0.032266,
+      "top_chunk": "canon::sample_4.pdf::section_1::p00"
+    },
+    {
+      "id": "OOS-03",
+      "query": "What is the cash conversion ratio per reward point in the credit card redemption matrix?",
+      "top_dense": 0.653715,
+      "top_bm25": 11.928505,
+      "top_rrf": 0.032522,
+      "top_chunk": "canon::sample_3.pdf::section_1::p00"
+    },
+    {
+      "id": "OOS-04",
+      "query": "What are the daily RTGS and NEFT settlement cutoff times for branches?",
+      "top_dense": 0.660725,
+      "top_bm25": 9.845789,
+      "top_rrf": 0.032522,
+      "top_chunk": "canon::sample_4.pdf::faq_005"
+    },
+    {
+      "id": "OOS-05",
+      "query": "Does FinBase offer a car auto loan with zero down payment?",
+      "top_dense": 0.736542,
+      "top_bm25": 6.679647,
+      "top_rrf": 0.031099,
+      "top_chunk": "canon::sample_4.pdf::section_1::p00"
+    },
+    {
+      "id": "OOS-06",
+      "query": "What is the interest subsidy on a government education loan for overseas universities?",
+      "top_dense": 0.639872,
+      "top_bm25": 7.195933,
+      "top_rrf": 0.032266,
+      "top_chunk": "canon::sample_5.pdf::section_21::p00"
+    }
+  ],
+  "failures": {
+    "naive_dense": [
+      {
+        "id": "FD-02",
+        "query_type": "paraphrased",
+        "category": "fixed_deposits_wealth",
+        "first_relevant_rank": null,
+        "top_chunk": "naive::sample_1.pdf::c0038",
+        "top_score": 0.697308,
+        "latency_ms": 50.72,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "FD-05",
+        "query_type": "exact_match",
+        "category": "fixed_deposits_wealth",
+        "first_relevant_rank": null,
+        "top_chunk": "naive::sample_1.pdf::c0000",
+        "top_score": 0.710115,
+        "latency_ms": 49.43,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PAY-02",
+        "query_type": "table_numerical",
+        "category": "payments_upi",
+        "first_relevant_rank": null,
+        "top_chunk": "naive::sample_2.pdf::c0089",
+        "top_score": 0.753782,
+        "latency_ms": 56.13,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "CC-03",
+        "query_type": "table_numerical",
+        "category": "credit_cards",
+        "first_relevant_rank": null,
+        "top_chunk": "naive::sample_3.pdf::c0120",
+        "top_score": 0.700684,
+        "latency_ms": 45.7,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "SAV-01",
+        "query_type": "table_numerical",
+        "category": "savings_banking",
+        "first_relevant_rank": 4,
+        "top_chunk": "naive::sample_4.pdf::c0121",
+        "top_score": 0.742349,
+        "latency_ms": 40.24,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PL-03",
+        "query_type": "exact_match",
+        "category": "personal_loans",
+        "first_relevant_rank": null,
+        "top_chunk": "naive::sample_5.pdf::c0085",
+        "top_score": 0.83466,
+        "latency_ms": 51.4,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PL-04",
+        "query_type": "exact_match",
+        "category": "personal_loans",
+        "first_relevant_rank": null,
+        "top_chunk": "naive::sample_5.pdf::c0000",
+        "top_score": 0.826654,
+        "latency_ms": 50.27,
+        "unique_sources_in_top_k": 3
+      },
+      {
+        "id": "KYC-01",
+        "query_type": "paraphrased",
+        "category": "kyc_security",
+        "first_relevant_rank": null,
+        "top_chunk": "naive::sample_6.pdf::c0087",
+        "top_score": 0.767685,
+        "latency_ms": 45.01,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "KYC-05",
+        "query_type": "exact_match",
+        "category": "kyc_security",
+        "first_relevant_rank": null,
+        "top_chunk": "naive::sample_6.pdf::c0000",
+        "top_score": 0.757099,
+        "latency_ms": 52.49,
+        "unique_sources_in_top_k": 1
+      }
+    ],
+    "canonical_dense": [
+      {
+        "id": "PL-04",
+        "query_type": "exact_match",
+        "category": "personal_loans",
+        "first_relevant_rank": null,
+        "top_chunk": "canon::sample_5.pdf::section_1::p00",
+        "top_score": 0.809352,
+        "latency_ms": 7.65,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "KYC-05",
+        "query_type": "exact_match",
+        "category": "kyc_security",
+        "first_relevant_rank": 5,
+        "top_chunk": "canon::sample_6.pdf::faq_002",
+        "top_score": 0.745161,
+        "latency_ms": 8.76,
+        "unique_sources_in_top_k": 1
+      }
+    ],
+    "canonical_hybrid": []
+  },
+  "per_query": {
+    "naive_dense": [
+      {
+        "id": "FD-01",
+        "query_type": "table_numerical",
+        "category": "fixed_deposits_wealth",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_1.pdf::c0037",
+        "top_score": 0.8519,
+        "latency_ms": 193.02,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "FD-02",
+        "query_type": "paraphrased",
+        "category": "fixed_deposits_wealth",
+        "first_relevant_rank": null,
+        "top_chunk": "naive::sample_1.pdf::c0038",
+        "top_score": 0.697308,
+        "latency_ms": 50.72,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "FD-03",
+        "query_type": "exact_match",
+        "category": "fixed_deposits_wealth",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_1.pdf::c0039",
+        "top_score": 0.794942,
+        "latency_ms": 51.44,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "FD-04",
+        "query_type": "exclusion",
+        "category": "fixed_deposits_wealth",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_1.pdf::c0116",
+        "top_score": 0.83488,
+        "latency_ms": 50.92,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "FD-05",
+        "query_type": "exact_match",
+        "category": "fixed_deposits_wealth",
+        "first_relevant_rank": null,
+        "top_chunk": "naive::sample_1.pdf::c0000",
+        "top_score": 0.710115,
+        "latency_ms": 49.43,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PAY-01",
+        "query_type": "paraphrased",
+        "category": "payments_upi",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_2.pdf::c0044",
+        "top_score": 0.783993,
+        "latency_ms": 52.56,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PAY-02",
+        "query_type": "table_numerical",
+        "category": "payments_upi",
+        "first_relevant_rank": null,
+        "top_chunk": "naive::sample_2.pdf::c0089",
+        "top_score": 0.753782,
+        "latency_ms": 56.13,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PAY-03",
+        "query_type": "paraphrased",
+        "category": "payments_upi",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_2.pdf::c0090",
+        "top_score": 0.820589,
+        "latency_ms": 51.17,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PAY-04",
+        "query_type": "exact_match",
+        "category": "payments_upi",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_2.pdf::c0077",
+        "top_score": 0.793447,
+        "latency_ms": 48.66,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PAY-05",
+        "query_type": "exact_match",
+        "category": "payments_upi",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_2.pdf::c0042",
+        "top_score": 0.73955,
+        "latency_ms": 51.3,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "CC-01",
+        "query_type": "table_numerical",
+        "category": "credit_cards",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_3.pdf::c0127",
+        "top_score": 0.845521,
+        "latency_ms": 53.64,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "CC-02",
+        "query_type": "table_numerical",
+        "category": "credit_cards",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_3.pdf::c0080",
+        "top_score": 0.910497,
+        "latency_ms": 42.56,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "CC-03",
+        "query_type": "table_numerical",
+        "category": "credit_cards",
+        "first_relevant_rank": null,
+        "top_chunk": "naive::sample_3.pdf::c0120",
+        "top_score": 0.700684,
+        "latency_ms": 45.7,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "CC-04",
+        "query_type": "paraphrased",
+        "category": "credit_cards",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_3.pdf::c0007",
+        "top_score": 0.802781,
+        "latency_ms": 42.55,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "SAV-01",
+        "query_type": "table_numerical",
+        "category": "savings_banking",
+        "first_relevant_rank": 4,
+        "top_chunk": "naive::sample_4.pdf::c0121",
+        "top_score": 0.742349,
+        "latency_ms": 40.24,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "SAV-02",
+        "query_type": "table_numerical",
+        "category": "savings_banking",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_4.pdf::c0110",
+        "top_score": 0.832464,
+        "latency_ms": 41.81,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "SAV-03",
+        "query_type": "paraphrased",
+        "category": "savings_banking",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_4.pdf::c0005",
+        "top_score": 0.783205,
+        "latency_ms": 46.01,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "SAV-04",
+        "query_type": "exact_match",
+        "category": "savings_banking",
+        "first_relevant_rank": 2,
+        "top_chunk": "naive::sample_4.pdf::c0020",
+        "top_score": 0.775986,
+        "latency_ms": 45.27,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PL-01",
+        "query_type": "paraphrased",
+        "category": "personal_loans",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_5.pdf::c0043",
+        "top_score": 0.807727,
+        "latency_ms": 57.03,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PL-02",
+        "query_type": "table_numerical",
+        "category": "personal_loans",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_5.pdf::c0098",
+        "top_score": 0.78626,
+        "latency_ms": 51.17,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PL-03",
+        "query_type": "exact_match",
+        "category": "personal_loans",
+        "first_relevant_rank": null,
+        "top_chunk": "naive::sample_5.pdf::c0085",
+        "top_score": 0.83466,
+        "latency_ms": 51.4,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PL-04",
+        "query_type": "exact_match",
+        "category": "personal_loans",
+        "first_relevant_rank": null,
+        "top_chunk": "naive::sample_5.pdf::c0000",
+        "top_score": 0.826654,
+        "latency_ms": 50.27,
+        "unique_sources_in_top_k": 3
+      },
+      {
+        "id": "PL-05",
+        "query_type": "table_numerical",
+        "category": "personal_loans",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_5.pdf::c0041",
+        "top_score": 0.726066,
+        "latency_ms": 41.22,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "KYC-01",
+        "query_type": "paraphrased",
+        "category": "kyc_security",
+        "first_relevant_rank": null,
+        "top_chunk": "naive::sample_6.pdf::c0087",
+        "top_score": 0.767685,
+        "latency_ms": 45.01,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "KYC-02",
+        "query_type": "paraphrased",
+        "category": "kyc_security",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_6.pdf::c0098",
+        "top_score": 0.816395,
+        "latency_ms": 46.43,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "KYC-03",
+        "query_type": "exact_match",
+        "category": "kyc_security",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_6.pdf::c0080",
+        "top_score": 0.720075,
+        "latency_ms": 52.39,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "KYC-04",
+        "query_type": "exact_match",
+        "category": "kyc_security",
+        "first_relevant_rank": 1,
+        "top_chunk": "naive::sample_6.pdf::c0114",
+        "top_score": 0.8033,
+        "latency_ms": 48.36,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "KYC-05",
+        "query_type": "exact_match",
+        "category": "kyc_security",
+        "first_relevant_rank": null,
+        "top_chunk": "naive::sample_6.pdf::c0000",
+        "top_score": 0.757099,
+        "latency_ms": 52.49,
+        "unique_sources_in_top_k": 1
+      }
+    ],
+    "canonical_dense": [
+      {
+        "id": "FD-01",
+        "query_type": "table_numerical",
+        "category": "fixed_deposits_wealth",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_1.pdf::faq_001",
+        "top_score": 0.82056,
+        "latency_ms": 61.36,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "FD-02",
+        "query_type": "paraphrased",
+        "category": "fixed_deposits_wealth",
+        "first_relevant_rank": 2,
+        "top_chunk": "canon::sample_1.pdf::faq_002",
+        "top_score": 0.718166,
+        "latency_ms": 9.58,
+        "unique_sources_in_top_k": 3
+      },
+      {
+        "id": "FD-03",
+        "query_type": "exact_match",
+        "category": "fixed_deposits_wealth",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_1.pdf::faq_003",
+        "top_score": 0.749946,
+        "latency_ms": 10.88,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "FD-04",
+        "query_type": "exclusion",
+        "category": "fixed_deposits_wealth",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_1.pdf::faq_006",
+        "top_score": 0.803487,
+        "latency_ms": 9.08,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "FD-05",
+        "query_type": "exact_match",
+        "category": "fixed_deposits_wealth",
+        "first_relevant_rank": 2,
+        "top_chunk": "canon::sample_1.pdf::faq_008",
+        "top_score": 0.719972,
+        "latency_ms": 9.47,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PAY-01",
+        "query_type": "paraphrased",
+        "category": "payments_upi",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_2.pdf::faq_001",
+        "top_score": 0.791536,
+        "latency_ms": 8.78,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PAY-02",
+        "query_type": "table_numerical",
+        "category": "payments_upi",
+        "first_relevant_rank": 3,
+        "top_chunk": "canon::sample_2.pdf::section_2::p00",
+        "top_score": 0.734221,
+        "latency_ms": 10.73,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PAY-03",
+        "query_type": "paraphrased",
+        "category": "payments_upi",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_2.pdf::faq_003",
+        "top_score": 0.805408,
+        "latency_ms": 8.74,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PAY-04",
+        "query_type": "exact_match",
+        "category": "payments_upi",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_2.pdf::faq_008",
+        "top_score": 0.801801,
+        "latency_ms": 9.94,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PAY-05",
+        "query_type": "exact_match",
+        "category": "payments_upi",
+        "first_relevant_rank": 2,
+        "top_chunk": "canon::sample_2.pdf::section_21::p00",
+        "top_score": 0.69221,
+        "latency_ms": 9.79,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "CC-01",
+        "query_type": "table_numerical",
+        "category": "credit_cards",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_3.pdf::faq_002",
+        "top_score": 0.834939,
+        "latency_ms": 9.52,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "CC-02",
+        "query_type": "table_numerical",
+        "category": "credit_cards",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_3.pdf::faq_006",
+        "top_score": 0.910186,
+        "latency_ms": 10.35,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "CC-03",
+        "query_type": "table_numerical",
+        "category": "credit_cards",
+        "first_relevant_rank": 3,
+        "top_chunk": "canon::sample_3.pdf::faq_005",
+        "top_score": 0.650732,
+        "latency_ms": 8.3,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "CC-04",
+        "query_type": "paraphrased",
+        "category": "credit_cards",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_3.pdf::faq_008",
+        "top_score": 0.811647,
+        "latency_ms": 8.89,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "SAV-01",
+        "query_type": "table_numerical",
+        "category": "savings_banking",
+        "first_relevant_rank": 2,
+        "top_chunk": "canon::sample_4.pdf::faq_002",
+        "top_score": 0.751922,
+        "latency_ms": 8.75,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "SAV-02",
+        "query_type": "table_numerical",
+        "category": "savings_banking",
+        "first_relevant_rank": 2,
+        "top_chunk": "canon::sample_4.pdf::faq_010",
+        "top_score": 0.833177,
+        "latency_ms": 9.51,
+        "unique_sources_in_top_k": 3
+      },
+      {
+        "id": "SAV-03",
+        "query_type": "paraphrased",
+        "category": "savings_banking",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_4.pdf::faq_004",
+        "top_score": 0.812224,
+        "latency_ms": 7.78,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "SAV-04",
+        "query_type": "exact_match",
+        "category": "savings_banking",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_4.pdf::section_4::p00",
+        "top_score": 0.705919,
+        "latency_ms": 9.09,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PL-01",
+        "query_type": "paraphrased",
+        "category": "personal_loans",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_5.pdf::faq_001",
+        "top_score": 0.811644,
+        "latency_ms": 12.53,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "PL-02",
+        "query_type": "table_numerical",
+        "category": "personal_loans",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_5.pdf::faq_010",
+        "top_score": 0.826188,
+        "latency_ms": 8.27,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PL-03",
+        "query_type": "exact_match",
+        "category": "personal_loans",
+        "first_relevant_rank": 2,
+        "top_chunk": "canon::sample_5.pdf::faq_006",
+        "top_score": 0.817973,
+        "latency_ms": 9.98,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PL-04",
+        "query_type": "exact_match",
+        "category": "personal_loans",
+        "first_relevant_rank": null,
+        "top_chunk": "canon::sample_5.pdf::section_1::p00",
+        "top_score": 0.809352,
+        "latency_ms": 7.65,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PL-05",
+        "query_type": "table_numerical",
+        "category": "personal_loans",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_5.pdf::section_21::p00",
+        "top_score": 0.736873,
+        "latency_ms": 9.1,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "KYC-01",
+        "query_type": "paraphrased",
+        "category": "kyc_security",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_6.pdf::section_3::p00",
+        "top_score": 0.780233,
+        "latency_ms": 10.24,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "KYC-02",
+        "query_type": "paraphrased",
+        "category": "kyc_security",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_6.pdf::faq_003",
+        "top_score": 0.806058,
+        "latency_ms": 9.2,
+        "unique_sources_in_top_k": 3
+      },
+      {
+        "id": "KYC-03",
+        "query_type": "exact_match",
+        "category": "kyc_security",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_6.pdf::faq_005",
+        "top_score": 0.719733,
+        "latency_ms": 9.08,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "KYC-04",
+        "query_type": "exact_match",
+        "category": "kyc_security",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_6.pdf::faq_010",
+        "top_score": 0.825815,
+        "latency_ms": 10.31,
+        "unique_sources_in_top_k": 3
+      },
+      {
+        "id": "KYC-05",
+        "query_type": "exact_match",
+        "category": "kyc_security",
+        "first_relevant_rank": 5,
+        "top_chunk": "canon::sample_6.pdf::faq_002",
+        "top_score": 0.745161,
+        "latency_ms": 8.76,
+        "unique_sources_in_top_k": 1
+      }
+    ],
+    "canonical_hybrid": [
+      {
+        "id": "FD-01",
+        "query_type": "table_numerical",
+        "category": "fixed_deposits_wealth",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_1.pdf::faq_001",
+        "top_dense_score": 0.82056,
+        "top_bm25_score": 31.265332,
+        "top_rrf_score": 0.032522,
+        "latency_ms": 52.11,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "FD-02",
+        "query_type": "paraphrased",
+        "category": "fixed_deposits_wealth",
+        "first_relevant_rank": 2,
+        "top_chunk": "canon::sample_1.pdf::faq_002",
+        "top_dense_score": 0.718166,
+        "top_bm25_score": 10.68341,
+        "top_rrf_score": 0.032787,
+        "latency_ms": 54.66,
+        "unique_sources_in_top_k": 3
+      },
+      {
+        "id": "FD-03",
+        "query_type": "exact_match",
+        "category": "fixed_deposits_wealth",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_1.pdf::section_3::p00",
+        "top_dense_score": 0.749946,
+        "top_bm25_score": 32.096887,
+        "top_rrf_score": 0.032522,
+        "latency_ms": 50.54,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "FD-04",
+        "query_type": "exclusion",
+        "category": "fixed_deposits_wealth",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_1.pdf::faq_006",
+        "top_dense_score": 0.803487,
+        "top_bm25_score": 14.790559,
+        "top_rrf_score": 0.032522,
+        "latency_ms": 53.78,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "FD-05",
+        "query_type": "exact_match",
+        "category": "fixed_deposits_wealth",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_1.pdf::section_6::p00",
+        "top_dense_score": 0.719972,
+        "top_bm25_score": 19.067794,
+        "top_rrf_score": 0.032522,
+        "latency_ms": 52.78,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PAY-01",
+        "query_type": "paraphrased",
+        "category": "payments_upi",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_2.pdf::faq_001",
+        "top_dense_score": 0.791536,
+        "top_bm25_score": 16.260871,
+        "top_rrf_score": 0.032787,
+        "latency_ms": 53.53,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PAY-02",
+        "query_type": "table_numerical",
+        "category": "payments_upi",
+        "first_relevant_rank": 3,
+        "top_chunk": "canon::sample_2.pdf::section_2::p00",
+        "top_dense_score": 0.734221,
+        "top_bm25_score": 24.390397,
+        "top_rrf_score": 0.032787,
+        "latency_ms": 57.58,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "PAY-03",
+        "query_type": "paraphrased",
+        "category": "payments_upi",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_2.pdf::faq_003",
+        "top_dense_score": 0.805408,
+        "top_bm25_score": 15.148512,
+        "top_rrf_score": 0.032787,
+        "latency_ms": 55.47,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PAY-04",
+        "query_type": "exact_match",
+        "category": "payments_upi",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_2.pdf::faq_008",
+        "top_dense_score": 0.801801,
+        "top_bm25_score": 12.1885,
+        "top_rrf_score": 0.032787,
+        "latency_ms": 51.29,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PAY-05",
+        "query_type": "exact_match",
+        "category": "payments_upi",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_2.pdf::section_4::p00",
+        "top_dense_score": 0.69221,
+        "top_bm25_score": 27.568957,
+        "top_rrf_score": 0.032522,
+        "latency_ms": 51.15,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "CC-01",
+        "query_type": "table_numerical",
+        "category": "credit_cards",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_3.pdf::faq_002",
+        "top_dense_score": 0.834939,
+        "top_bm25_score": 20.196832,
+        "top_rrf_score": 0.032266,
+        "latency_ms": 51.29,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "CC-02",
+        "query_type": "table_numerical",
+        "category": "credit_cards",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_3.pdf::faq_006",
+        "top_dense_score": 0.910186,
+        "top_bm25_score": 24.937539,
+        "top_rrf_score": 0.032266,
+        "latency_ms": 44.41,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "CC-03",
+        "query_type": "table_numerical",
+        "category": "credit_cards",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_3.pdf::section_21::p00",
+        "top_dense_score": 0.650732,
+        "top_bm25_score": 18.659779,
+        "top_rrf_score": 0.032266,
+        "latency_ms": 47.66,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "CC-04",
+        "query_type": "paraphrased",
+        "category": "credit_cards",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_3.pdf::section_3::p00",
+        "top_dense_score": 0.811647,
+        "top_bm25_score": 18.895044,
+        "top_rrf_score": 0.032522,
+        "latency_ms": 46.87,
+        "unique_sources_in_top_k": 3
+      },
+      {
+        "id": "SAV-01",
+        "query_type": "table_numerical",
+        "category": "savings_banking",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_4.pdf::faq_003",
+        "top_dense_score": 0.751922,
+        "top_bm25_score": 21.54046,
+        "top_rrf_score": 0.032258,
+        "latency_ms": 45.55,
+        "unique_sources_in_top_k": 3
+      },
+      {
+        "id": "SAV-02",
+        "query_type": "table_numerical",
+        "category": "savings_banking",
+        "first_relevant_rank": 3,
+        "top_chunk": "canon::sample_4.pdf::faq_010",
+        "top_dense_score": 0.833177,
+        "top_bm25_score": 14.2945,
+        "top_rrf_score": 0.032266,
+        "latency_ms": 50.22,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "SAV-03",
+        "query_type": "paraphrased",
+        "category": "savings_banking",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_4.pdf::faq_004",
+        "top_dense_score": 0.812224,
+        "top_bm25_score": 30.158244,
+        "top_rrf_score": 0.032522,
+        "latency_ms": 46.89,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "SAV-04",
+        "query_type": "exact_match",
+        "category": "savings_banking",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_4.pdf::section_4::p00",
+        "top_dense_score": 0.705919,
+        "top_bm25_score": 26.508313,
+        "top_rrf_score": 0.032787,
+        "latency_ms": 48.97,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PL-01",
+        "query_type": "paraphrased",
+        "category": "personal_loans",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_5.pdf::faq_001",
+        "top_dense_score": 0.811644,
+        "top_bm25_score": 19.519169,
+        "top_rrf_score": 0.032522,
+        "latency_ms": 60.59,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "PL-02",
+        "query_type": "table_numerical",
+        "category": "personal_loans",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_5.pdf::faq_010",
+        "top_dense_score": 0.826188,
+        "top_bm25_score": 17.772804,
+        "top_rrf_score": 0.032522,
+        "latency_ms": 48.66,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PL-03",
+        "query_type": "exact_match",
+        "category": "personal_loans",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_5.pdf::faq_007",
+        "top_dense_score": 0.817973,
+        "top_bm25_score": 18.344458,
+        "top_rrf_score": 0.032522,
+        "latency_ms": 45.7,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PL-04",
+        "query_type": "exact_match",
+        "category": "personal_loans",
+        "first_relevant_rank": 2,
+        "top_chunk": "canon::sample_5.pdf::faq_003",
+        "top_dense_score": 0.809352,
+        "top_bm25_score": 30.96744,
+        "top_rrf_score": 0.031514,
+        "latency_ms": 51.42,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "PL-05",
+        "query_type": "table_numerical",
+        "category": "personal_loans",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_5.pdf::section_21::p00",
+        "top_dense_score": 0.736873,
+        "top_bm25_score": 17.30941,
+        "top_rrf_score": 0.032787,
+        "latency_ms": 46.45,
+        "unique_sources_in_top_k": 3
+      },
+      {
+        "id": "KYC-01",
+        "query_type": "paraphrased",
+        "category": "kyc_security",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_6.pdf::section_3::p00",
+        "top_dense_score": 0.780233,
+        "top_bm25_score": 12.528599,
+        "top_rrf_score": 0.032787,
+        "latency_ms": 46.19,
+        "unique_sources_in_top_k": 1
+      },
+      {
+        "id": "KYC-02",
+        "query_type": "paraphrased",
+        "category": "kyc_security",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_6.pdf::section_4::p00",
+        "top_dense_score": 0.806058,
+        "top_bm25_score": 9.388934,
+        "top_rrf_score": 0.032522,
+        "latency_ms": 51.63,
+        "unique_sources_in_top_k": 3
+      },
+      {
+        "id": "KYC-03",
+        "query_type": "exact_match",
+        "category": "kyc_security",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_6.pdf::faq_005",
+        "top_dense_score": 0.719733,
+        "top_bm25_score": 17.193157,
+        "top_rrf_score": 0.032787,
+        "latency_ms": 51.28,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "KYC-04",
+        "query_type": "exact_match",
+        "category": "kyc_security",
+        "first_relevant_rank": 1,
+        "top_chunk": "canon::sample_6.pdf::faq_010",
+        "top_dense_score": 0.825815,
+        "top_bm25_score": 18.619335,
+        "top_rrf_score": 0.032787,
+        "latency_ms": 52.12,
+        "unique_sources_in_top_k": 2
+      },
+      {
+        "id": "KYC-05",
+        "query_type": "exact_match",
+        "category": "kyc_security",
+        "first_relevant_rank": 2,
+        "top_chunk": "canon::sample_6.pdf::faq_002",
+        "top_dense_score": 0.745161,
+        "top_bm25_score": 18.848292,
+        "top_rrf_score": 0.032522,
+        "latency_ms": 52.73,
+        "unique_sources_in_top_k": 1
+      }
+    ]
+  }
+}

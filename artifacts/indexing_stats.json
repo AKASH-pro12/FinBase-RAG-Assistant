@@ -1,0 +1,21 @@
+{
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_dimension": 384,
+  "model_load_seconds": 12.89,
+  "naive_collection": "finbase_naive",
+  "naive_chunk_count": 815,
+  "naive_embed_seconds": 98.62,
+  "naive_chunks_per_sec": 8.26,
+  "naive_chroma_write_seconds": 2.2,
+  "canonical_collection": "finbase_canonical",
+  "canonical_chunk_count": 103,
+  "canonical_embed_seconds": 19.87,
+  "canonical_chunks_per_sec": 5.18,
+  "canonical_chroma_write_seconds": 0.33,
+  "bm25_index_path": "artifacts\\bm25_index.json",
+  "bm25_doc_count": 103,
+  "bm25_build_seconds": 0.044,
+  "bm25_file_size_kb": 369.5,
+  "vector_store_size_mb": 10.12,
+  "total_indexing_seconds": 134.07
+}

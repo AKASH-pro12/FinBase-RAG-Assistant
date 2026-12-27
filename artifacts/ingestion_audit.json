@@ -1,0 +1,836 @@
+{
+  "summary": {
+    "total_pdfs": 6,
+    "total_pages": 152,
+    "extraction_failure_count": 0,
+    "total_zapfdingbats_rupee_glyphs": 686,
+    "total_normalized_rupees": 686,
+    "total_remaining_square_glyphs": 0,
+    "total_markdown_artifacts_removed": 156,
+    "total_raw_tables_detected": 110,
+    "total_logical_tables_after_stitching": 101,
+    "cross_page_stitched_table_count": 9,
+    "faq_total_parsed": 600,
+    "faq_unique_canonical": 60,
+    "naive_chunk_count": 815,
+    "canonical_chunk_count": 103,
+    "chunk_reduction_pct": 87.4,
+    "canonical_chunks_with_tables": 13,
+    "canonical_content_types": {
+      "policy_section": 30,
+      "operational_standard": 6,
+      "exclusion_policy": 1,
+      "extended_annexure": 2,
+      "faq_canonical": 60,
+      "master_table": 4
+    },
+    "total_anomaly_flags": 8,
+    "cross_section_conflict_count": 3
+  },
+  "extraction_errors": [],
+  "stitched_cross_page_tables": [
+    {
+      "source": "sample_1.pdf",
+      "page_start": 5,
+      "page_end": 6,
+      "stitched_page_breaks": 1,
+      "columns": 5,
+      "data_rows": 4,
+      "headers": [
+        "Asset Class",
+        "Min Investment",
+        "Liquidity TAT",
+        "Risk Category",
+        "Custody Partner"
+      ]
+    },
+    {
+      "source": "sample_2.pdf",
+      "page_start": 2,
+      "page_end": 3,
+      "stitched_page_breaks": 1,
+      "columns": 5,
+      "data_rows": 4,
+      "headers": [
+        "Protocol ID",
+        "Response Code",
+        "System Meaning",
+        "Customer Message",
+        "Action"
+      ]
+    },
+    {
+      "source": "sample_2.pdf",
+      "page_start": 5,
+      "page_end": 6,
+      "stitched_page_breaks": 1,
+      "columns": 5,
+      "data_rows": 4,
+      "headers": [
+        "Protocol ID",
+        "Response Code",
+        "System Meaning",
+        "Customer Message",
+        "Action"
+      ]
+    },
+    {
+      "source": "sample_3.pdf",
+      "page_start": 3,
+      "page_end": 4,
+      "stitched_page_breaks": 1,
+      "columns": 5,
+      "data_rows": 4,
+      "headers": [
+        "Rule ID",
+        "Category",
+        "Parameter Check",
+        "Standard Limit",
+        "Risk Action"
+      ]
+    },
+    {
+      "source": "sample_3.pdf",
+      "page_start": 5,
+      "page_end": 6,
+      "stitched_page_breaks": 1,
+      "columns": 5,
+      "data_rows": 4,
+      "headers": [
+        "Rule ID",
+        "Category",
+        "Parameter Check",
+        "Standard Limit",
+        "Risk Action"
+      ]
+    },
+    {
+      "source": "sample_4.pdf",
+      "page_start": 2,
+      "page_end": 3,
+      "stitched_page_breaks": 1,
+      "columns": 5,
+      "data_rows": 4,
+      "headers": [
+        "Standard Code",
+        "Service Type",
+        "Daily Limit",
+        "Monthly Cap",
+        "Fee Beyond Limit"
+      ]
+    },
+    {
+      "source": "sample_4.pdf",
+      "page_start": 7,
+      "page_end": 8,
+      "stitched_page_breaks": 1,
+      "columns": 5,
+      "data_rows": 4,
+      "headers": [
+        "Standard Code",
+        "Service Type",
+        "Daily Limit",
+        "Monthly Cap",
+        "Fee Beyond Limit"
+      ]
+    },
+    {
+      "source": "sample_4.pdf",
+      "page_start": 8,
+      "page_end": 9,
+      "stitched_page_breaks": 1,
+      "columns": 3,
+      "data_rows": 11,
+      "headers": [
+        "Banking Service",
+        "Standard Charge",
+        "Notes"
+      ]
+    },
+    {
+      "source": "sample_6.pdf",
+      "page_start": 3,
+      "page_end": 4,
+      "stitched_page_breaks": 1,
+      "columns": 5,
+      "data_rows": 4,
+      "headers": [
+        "Security Layer",
+        "Standard Implemented",
+        "Frequency",
+        "Audit Body",
+        "Certification"
+      ]
+    }
+  ],
+  "deduplication_groups": [
+    {
+      "source": "sample_1.pdf",
+      "content_type": "operational_standard",
+      "canonical_chunk_id": "canon::sample_1.pdf::section_6::p00",
+      "original_count": 15,
+      "collapsed_into": 1,
+      "sample_heading": "Section 6: Wealth Portfolio Risk & Asset Management Standards 6",
+      "preserved_id_count": 15,
+      "preserved_ids_sample": [
+        "FB-WLTH-006",
+        "FB-WLTH-007",
+        "FB-WLTH-008",
+        "FB-WLTH-009",
+        "FB-WLTH-010",
+        "FB-WLTH-011",
+        "FB-WLTH-012",
+        "FB-WLTH-013",
+        "FB-WLTH-014",
+        "FB-WLTH-015"
+      ],
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "source": "sample_1.pdf",
+      "content_type": "faq_canonical",
+      "canonical_chunk_id": "canon::sample_1.pdf::faq_001..010",
+      "original_count": 100,
+      "collapsed_into": 10,
+      "sample_heading": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+      "preserved_id_count": 204,
+      "preserved_ids_sample": [
+        "WLTH-POL-001",
+        "WLT-CAT-02",
+        "WLTH-SEBI-0001",
+        "WLTH-POL-011",
+        "WLT-CAT-04",
+        "WLTH-SEBI-0011",
+        "WLTH-POL-021",
+        "WLTH-SEBI-0021",
+        "WLTH-POL-031",
+        "WLTH-SEBI-0031"
+      ],
+      "pages": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "source": "sample_2.pdf",
+      "content_type": "operational_standard",
+      "canonical_chunk_id": "canon::sample_2.pdf::section_4::p00",
+      "original_count": 17,
+      "collapsed_into": 1,
+      "sample_heading": "Section 4: Payment Gateway Mechanics & Settlement Standards 4",
+      "preserved_id_count": 85,
+      "preserved_ids_sample": [
+        "FB-PAY-MEC-004",
+        "PAY-ERR-401",
+        "PAY-ERR-402",
+        "PAY-ERR-403",
+        "PAY-ERR-404",
+        "FB-PAY-MEC-005",
+        "PAY-ERR-501",
+        "PAY-ERR-502",
+        "PAY-ERR-503",
+        "PAY-ERR-504"
+      ],
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "source": "sample_2.pdf",
+      "content_type": "faq_canonical",
+      "canonical_chunk_id": "canon::sample_2.pdf::faq_001..010",
+      "original_count": 100,
+      "collapsed_into": 10,
+      "sample_heading": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
+      "preserved_id_count": 200,
+      "preserved_ids_sample": [
+        "PAY-SOP-001",
+        "PAY-REC-0001",
+        "PAY-SOP-011",
+        "PAY-REC-0011",
+        "PAY-SOP-021",
+        "PAY-REC-0021",
+        "PAY-SOP-031",
+        "PAY-REC-0031",
+        "PAY-SOP-041",
+        "PAY-REC-0041"
+      ],
+      "pages": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "source": "sample_3.pdf",
+      "content_type": "operational_standard",
+      "canonical_chunk_id": "canon::sample_3.pdf::section_4::p00",
+      "original_count": 17,
+      "collapsed_into": 1,
+      "sample_heading": "Section 4: Credit Card Processing Rules & Security Standards 4",
+      "preserved_id_count": 85,
+      "preserved_ids_sample": [
+        "FB-CCO-004",
+        "CC-SEC-401",
+        "CC-SEC-402",
+        "CC-SEC-403",
+        "CC-SEC-404",
+        "FB-CCO-005",
+        "CC-SEC-501",
+        "CC-SEC-502",
+        "CC-SEC-503",
+        "CC-SEC-504"
+      ],
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "source": "sample_3.pdf",
+      "content_type": "faq_canonical",
+      "canonical_chunk_id": "canon::sample_3.pdf::faq_001..010",
+      "original_count": 100,
+      "collapsed_into": 10,
+      "sample_heading": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+      "preserved_id_count": 200,
+      "preserved_ids_sample": [
+        "CC-RULE-001",
+        "CC-BILL-0001",
+        "CC-RULE-011",
+        "CC-BILL-0011",
+        "CC-RULE-021",
+        "CC-BILL-0021",
+        "CC-RULE-031",
+        "CC-BILL-0031",
+        "CC-RULE-041",
+        "CC-BILL-0041"
+      ],
+      "pages": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "source": "sample_4.pdf",
+      "content_type": "operational_standard",
+      "canonical_chunk_id": "canon::sample_4.pdf::section_4::p00",
+      "original_count": 17,
+      "collapsed_into": 1,
+      "sample_heading": "Section 4: Savings Account Telemetry & Operational Standards 4",
+      "preserved_id_count": 85,
+      "preserved_ids_sample": [
+        "FB-SAV-OPS-004",
+        "SAV-OPS-401",
+        "SAV-OPS-402",
+        "SAV-OPS-403",
+        "SAV-OPS-404",
+        "FB-SAV-OPS-005",
+        "SAV-OPS-501",
+        "SAV-OPS-502",
+        "SAV-OPS-503",
+        "SAV-OPS-504"
+      ],
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "source": "sample_4.pdf",
+      "content_type": "faq_canonical",
+      "canonical_chunk_id": "canon::sample_4.pdf::faq_001..010",
+      "original_count": 100,
+      "collapsed_into": 10,
+      "sample_heading": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+      "preserved_id_count": 203,
+      "preserved_ids_sample": [
+        "SAV-RULE-001",
+        "SAV-CAT-02",
+        "SAV-AUD-0001",
+        "SAV-RULE-011",
+        "SAV-CAT-03",
+        "SAV-AUD-0011",
+        "SAV-RULE-021",
+        "SAV-CAT-01",
+        "SAV-AUD-0021",
+        "SAV-RULE-031"
+      ],
+      "pages": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "source": "sample_5.pdf",
+      "content_type": "operational_standard",
+      "canonical_chunk_id": "canon::sample_5.pdf::section_7::p00",
+      "original_count": 14,
+      "collapsed_into": 1,
+      "sample_heading": "Section 7: Operational Procedures, Underwriting Rules & Standards 7",
+      "preserved_id_count": 70,
+      "preserved_ids_sample": [
+        "FB-OPS-007",
+        "MET-PL-701",
+        "MET-PL-702",
+        "MET-PL-703",
+        "MET-PL-704",
+        "FB-OPS-008",
+        "MET-PL-801",
+        "MET-PL-802",
+        "MET-PL-803",
+        "MET-PL-804"
+      ],
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "source": "sample_5.pdf",
+      "content_type": "faq_canonical",
+      "canonical_chunk_id": "canon::sample_5.pdf::faq_001..010",
+      "original_count": 100,
+      "collapsed_into": 10,
+      "sample_heading": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+      "preserved_id_count": 204,
+      "preserved_ids_sample": [
+        "PL-REG-001",
+        "PL-02",
+        "PL-VAL-0001",
+        "PL-REG-011",
+        "PL-04",
+        "PL-VAL-0011",
+        "PL-REG-021",
+        "PL-VAL-0021",
+        "PL-REG-031",
+        "PL-VAL-0031"
+      ],
+      "pages": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "source": "sample_6.pdf",
+      "content_type": "operational_standard",
+      "canonical_chunk_id": "canon::sample_6.pdf::section_7::p00",
+      "original_count": 14,
+      "collapsed_into": 1,
+      "sample_heading": "Section 7: Information Security Architecture & Telemetry Standards 7",
+      "preserved_id_count": 14,
+      "preserved_ids_sample": [
+        "FB-SEC-STD-007",
+        "FB-SEC-STD-008",
+        "FB-SEC-STD-009",
+        "FB-SEC-STD-010",
+        "FB-SEC-STD-011",
+        "FB-SEC-STD-012",
+        "FB-SEC-STD-013",
+        "FB-SEC-STD-014",
+        "FB-SEC-STD-015",
+        "FB-SEC-STD-016"
+      ],
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "source": "sample_6.pdf",
+      "content_type": "extended_annexure",
+      "canonical_chunk_id": "canon::sample_6.pdf::section_kyc_ext_001::p00",
+      "original_count": 3,
+      "collapsed_into": 1,
+      "sample_heading": "Section KYC-EXT-001: Extended Operational Protocol 1",
+      "preserved_id_count": 6,
+      "preserved_ids_sample": [
+        "FB-STD-KYC-0001",
+        "REG-0001",
+        "FB-STD-KYC-0002",
+        "REG-0002",
+        "FB-STD-KYC-0003",
+        "REG-0003"
+      ],
+      "pages": [
+        25
+      ]
+    },
+    {
+      "source": "sample_6.pdf",
+      "content_type": "faq_canonical",
+      "canonical_chunk_id": "canon::sample_6.pdf::faq_001..010",
+      "original_count": 100,
+      "collapsed_into": 10,
+      "sample_heading": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+      "preserved_id_count": 203,
+      "preserved_ids_sample": [
+        "SEC-POL-001",
+        "SEC-DIR-02",
+        "SEC-LOG-0001",
+        "SEC-POL-011",
+        "SEC-DIR-03",
+        "SEC-LOG-0011",
+        "SEC-POL-021",
+        "SEC-DIR-01",
+        "SEC-LOG-0021",
+        "SEC-POL-031"
+      ],
+      "pages": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    }
+  ],
+  "cross_section_conflicts": [
+    {
+      "code": "cross_section_ref_mismatch",
+      "source": "sample_5.pdf",
+      "details": "Body defines Foreclosure Charges in 'Section 6.2' (Part-Prepayment in 'Section 6.1'), whereas FAQ items cite 'Section 4.2' (20 occurrences) which in the body covers Upfront Processing Charges.",
+      "resolution": "Preserved verbatim in canonical chunks; LLM prompt must surface both citations honestly."
+    },
+    {
+      "code": "gst_omission_conflict",
+      "source": "sample_5.pdf",
+      "details": "Section 6.2 states '3% of the outstanding principal' without mentioning GST, whereas Section 21 Master Schedule and FAQ Q001 add '18% GST Extra'.",
+      "resolution": "Preserved both sections verbatim without altering wording."
+    },
+    {
+      "code": "numeric_range_conflict",
+      "source": "sample_5.pdf",
+      "details": "Section 4.2 lists e-mandate registration fees as '₹150 to ₹400', whereas Section 21 lists '₹150 - ₹350'.",
+      "resolution": "Preserved both ranges verbatim; do not reconcile silently."
+    }
+  ],
+  "flagged_anomalies_unique": [
+    {
+      "code": "malformed_currency_format",
+      "source": "sample_4.pdf",
+      "page": 8,
+      "value": "₹5,00,0",
+      "description": "Malformed Indian comma formatting '₹5,00,0' preserved verbatim; do not guess intended amount."
+    },
+    {
+      "code": "malformed_currency_format",
+      "source": "sample_5.pdf",
+      "page": 9,
+      "value": "₹1,00,0",
+      "description": "Malformed Indian comma formatting '₹1,00,0' preserved verbatim; do not guess intended amount."
+    }
+  ],
+  "per_document": [
+    {
+      "source": "sample_1.pdf",
+      "document_title": "FinBase Fixed Deposits & Wealth Products Master Guidelines",
+      "document_code": "FB-POL-FDW-2026-V3",
+      "effective_date": "October 1, 2026",
+      "category": "fixed_deposits_wealth",
+      "page_count": 25,
+      "extraction_errors": [],
+      "zapfdingbats_glyph_count": 121,
+      "normalized_rupee_count": 121,
+      "remaining_square_count": 0,
+      "markdown_artifacts_removed": 32,
+      "raw_tables_detected": 17,
+      "logical_tables_after_stitching": 16,
+      "body_section_count": 23,
+      "toc_sections_missing_from_body": [
+        "Section 21"
+      ],
+      "body_sections_unlisted_in_toc": [
+        "Section FDW-EXT-001"
+      ],
+      "pages_11_22_audit": {
+        "page_range": "11-22",
+        "total_chars": 41559,
+        "section_headings_found": [],
+        "raw_tables_found": 0,
+        "faq_items_starting_on_pages_11_22": 72
+      },
+      "naive_chunk_count": 132,
+      "canonical_chunk_count": 18,
+      "anomaly_count": 0
+    },
+    {
+      "source": "sample_2.pdf",
+      "document_title": "FinBase Payments, UPI & Refund Settlement SOP",
+      "document_code": "FB-SOP-PAY-2026-V4",
+      "effective_date": "October 1, 2026",
+      "category": "payments_upi",
+      "page_count": 25,
+      "extraction_errors": [],
+      "zapfdingbats_glyph_count": 49,
+      "normalized_rupee_count": 49,
+      "remaining_square_count": 0,
+      "markdown_artifacts_removed": 24,
+      "raw_tables_detected": 20,
+      "logical_tables_after_stitching": 18,
+      "body_section_count": 22,
+      "toc_sections_missing_from_body": [
+        "Section 22"
+      ],
+      "body_sections_unlisted_in_toc": [],
+      "pages_11_22_audit": {
+        "page_range": "11-22",
+        "total_chars": 38211,
+        "section_headings_found": [],
+        "raw_tables_found": 0,
+        "faq_items_starting_on_pages_11_22": 71
+      },
+      "naive_chunk_count": 132,
+      "canonical_chunk_count": 15,
+      "anomaly_count": 0
+    },
+    {
+      "source": "sample_3.pdf",
+      "document_title": "FinBase Credit Cards Comprehensive Handbook & Cardholder Agreement",
+      "document_code": "FB-POL-CC-2026-V5",
+      "effective_date": "October 1, 2026",
+      "category": "credit_cards",
+      "page_count": 26,
+      "extraction_errors": [],
+      "zapfdingbats_glyph_count": 145,
+      "normalized_rupee_count": 145,
+      "remaining_square_count": 0,
+      "markdown_artifacts_removed": 23,
+      "raw_tables_detected": 20,
+      "logical_tables_after_stitching": 18,
+      "body_section_count": 22,
+      "toc_sections_missing_from_body": [
+        "Section 22"
+      ],
+      "body_sections_unlisted_in_toc": [],
+      "pages_11_22_audit": {
+        "page_range": "11-22",
+        "total_chars": 46067,
+        "section_headings_found": [],
+        "raw_tables_found": 0,
+        "faq_items_starting_on_pages_11_22": 70
+      },
+      "naive_chunk_count": 147,
+      "canonical_chunk_count": 16,
+      "anomaly_count": 0
+    },
+    {
+      "source": "sample_4.pdf",
+      "document_title": "FinBase Digital Savings Accounts & Banking Operations Manual",
+      "document_code": "FB-POL-SAV-2026-V3",
+      "effective_date": "October 1, 2026",
+      "category": "savings_banking",
+      "page_count": 25,
+      "extraction_errors": [],
+      "zapfdingbats_glyph_count": 235,
+      "normalized_rupee_count": 235,
+      "remaining_square_count": 0,
+      "markdown_artifacts_removed": 23,
+      "raw_tables_detected": 22,
+      "logical_tables_after_stitching": 19,
+      "body_section_count": 22,
+      "toc_sections_missing_from_body": [
+        "Section 22"
+      ],
+      "body_sections_unlisted_in_toc": [],
+      "pages_11_22_audit": {
+        "page_range": "11-22",
+        "total_chars": 40787,
+        "section_headings_found": [],
+        "raw_tables_found": 0,
+        "faq_items_starting_on_pages_11_22": 72
+      },
+      "naive_chunk_count": 129,
+      "canonical_chunk_count": 15,
+      "anomaly_count": 7
+    },
+    {
+      "source": "sample_5.pdf",
+      "document_title": "FinBase Personal Loans Master Policy & Operational Manual",
+      "document_code": "FB-POL-PL-2026-V4",
+      "effective_date": "October 1, 2026",
+      "category": "personal_loans",
+      "page_count": 26,
+      "extraction_errors": [],
+      "zapfdingbats_glyph_count": 88,
+      "normalized_rupee_count": 88,
+      "remaining_square_count": 0,
+      "markdown_artifacts_removed": 26,
+      "raw_tables_detected": 16,
+      "logical_tables_after_stitching": 16,
+      "body_section_count": 23,
+      "toc_sections_missing_from_body": [],
+      "body_sections_unlisted_in_toc": [],
+      "pages_11_22_audit": {
+        "page_range": "11-22",
+        "total_chars": 41839,
+        "section_headings_found": [],
+        "raw_tables_found": 0,
+        "faq_items_starting_on_pages_11_22": 72
+      },
+      "naive_chunk_count": 137,
+      "canonical_chunk_count": 21,
+      "anomaly_count": 1
+    },
+    {
+      "source": "sample_6.pdf",
+      "document_title": "FinBase KYC Verification, Compliance & Security Master Document",
+      "document_code": "FB-POL-KYC-SEC-2026-V5",
+      "effective_date": "October 1, 2026",
+      "category": "kyc_security",
+      "page_count": 25,
+      "extraction_errors": [],
+      "zapfdingbats_glyph_count": 48,
+      "normalized_rupee_count": 48,
+      "remaining_square_count": 0,
+      "markdown_artifacts_removed": 28,
+      "raw_tables_detected": 15,
+      "logical_tables_after_stitching": 14,
+      "body_section_count": 24,
+      "toc_sections_missing_from_body": [
+        "Section 21",
+        "Section 22"
+      ],
+      "body_sections_unlisted_in_toc": [
+        "Section KYC-EXT-001",
+        "Section KYC-EXT-002",
+        "Section KYC-EXT-003"
+      ],
+      "pages_11_22_audit": {
+        "page_range": "11-22",
+        "total_chars": 41302,
+        "section_headings_found": [],
+        "raw_tables_found": 0,
+        "faq_items_starting_on_pages_11_22": 72
+      },
+      "naive_chunk_count": 138,
+      "canonical_chunk_count": 18,
+      "anomaly_count": 0
+    }
+  ]
+}
