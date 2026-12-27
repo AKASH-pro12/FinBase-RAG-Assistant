@@ -4,6 +4,13 @@ A production-minded Retrieval-Augmented Generation (RAG) customer-support system
 
 ---
 
+## Live Demo
+
+- **[🚀 Try the Live Application](https://finbase-rag-assistant-arth.streamlit.app/)**
+- **GitHub Repository:** https://github.com/AKASH-pro12/FinBase-RAG-Assistant
+
+---
+
 ## Architecture
 
 ```mermaid
