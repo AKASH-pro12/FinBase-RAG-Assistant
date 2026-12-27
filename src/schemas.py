@@ -1,7 +1,5 @@
 """Typed schemas shared across ingestion, retrieval, generation, and evaluation."""
 
-from __future__ import annotations
-
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
