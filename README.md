@@ -25,8 +25,8 @@ flowchart LR
     RW --> HYB["Hybrid Retriever (RRF)<br/>Dense + BM25 + Gate"]
     CHROMA --> HYB
     BM25 --> HYB
-    HYB --> EXP["Clause Evidence Expander<br/>(verbatim PDF lookup for merged IDs)"]
-    EXP --> GEN["Grounded LLM Generator<br/>(openai/gpt-oss-120b, temp=0.0)"]
+    HYB --> EXP["Clause Evidence Expander<br/>(clause_evidence_index.json via<br/>corpus_loader.py / private HF Dataset)"]
+    EXP --> GEN["Grounded LLM Generator<br/>(Groq + openai/gpt-oss-120b, temp=0.0)"]
     GEN --> VER["Verifier & Guardrails<br/>(Citations, Numbers, Row Bleed,<br/>Malformed Warnings, Conflicts)"]
     VER --> UI["Streamlit Support UI<br/>(ANSWERED / EXCLUDED / ABSTAINED)"]
 ```
@@ -51,17 +51,17 @@ ARTH-FinTech-RAG/
 ├── .streamlit/
 │   ├── config.toml                     # FinTech theme & headless server config
 │   └── secrets.toml.example            # Safe Streamlit Community Cloud secrets template
-├── data/raw_pdfs/                      # sample_1.pdf .. sample_6.pdf
+├── data/raw_pdfs/                      # Local only (excluded from public Git; hosted in private HF Dataset)
 ├── src/
 │   ├── config.py                       # Central catalog & settings (default model & RRF config)
 │   ├── schemas.py                      # Typed dataclasses across all phases
 │   ├── ingestion/                      # Phase 1: extractor, cleaner, chunker, audit, indexer
-│   ├── retrieval/                      # Phase 2 + 4.1: embeddings, ChromaDB, BM25, RRF, evidence expander
+│   ├── retrieval/                      # Phase 2 + 4.1 + Option B: embeddings, ChromaDB, BM25, RRF, corpus loader, evidence expander
 │   ├── generation/                     # Phase 3 + 4.1: Groq client, grounded prompts, pipeline, verifier
-│   ├── evaluation/                     # Phase 2–4.1 benchmarks & eval_dataset.json (43 cases)
+│   ├── evaluation/                     # Phase 2–4.1 evaluation scripts (eval_dataset.json hosted in private HF Dataset)
 │   └── ui/helpers.py                   # Phase 5 pure UI presentation & secret-redaction helpers
-├── tests/                              # 49 pytest checks across Phases 1–5
-└── artifacts/                          # Preserved ingestion, retrieval, live, and eval reports
+├── tests/                              # 65 passed pytest checks across Phases 1–6 & Option B
+└── artifacts/                          # Approved public evaluation summaries & audit reports only (private corpus/logs in HF Dataset)
 ```
 
 ---
@@ -133,7 +133,7 @@ Evaluation scripts (preserve existing reports; save separately when rerunning):
 
 ## Measured Evaluation Results
 
-All Phase 1–4.1 artifacts are preserved verbatim inside `artifacts/`.
+Only the approved public summary and audit reports (`ingestion_audit.json`, `indexing_stats.json`, `retrieval_eval_phase2.json`, `eval_report.json`, and `eval_report_phase4_run1.json`) are committed in `artifacts/`. Raw PDFs, derived chunk files (`canonical_chunks.jsonl`, `naive_chunks.jsonl`), `clause_evidence_index.json`, `eval_dataset.json`, and the 8 per-question evaluation JSON files are hosted separately in the private Hugging Face Dataset.
 
 ### Phase 1 — Ingestion & Data Quality (`artifacts/ingestion_audit.json`)
 - **6 PDFs / 152 pages**, **0 extraction failures**
@@ -159,6 +159,7 @@ All Phase 1–4.1 artifacts are preserved verbatim inside `artifacts/`.
   - Strict automated critical-fact match: `74.42%` (`32/43`) *(includes `U+202F %` spacing and `[Citation: ...]` prefix false negatives fixed in Phase 4.1)*
   - Citation accuracy (parsed citations): **`100%`** (`49/49` valid, `0` invalid); case pass rate: `83.78%` (`31/37`)
   - Numeric verification pass rate: **`97.30%`** (`36/37`) *(sole flag: `EV-14` echoing user query `₹7,500`)*
+  - Table-row grounding (automated): `80.00%` (`8/10`) | Conflict preservation (automated substring): `33.33%` (`1/3`, lowered by `U+202F %` spacing) | Multi-turn follow-ups (automated): `66.67%` (`2/3`)
   - Cross-page tables: **`5/5`** | Malformed values: **`2/2`** | Exclusions: **`4/4`** | Abstentions: **`6/6`**
   - Avg latency: `11,435.7 ms` (`11,247.6 ms` LLM) | Avg tokens/query: `2,180.5` (`1,816.1` prompt + `364.5` completion)
 - **Separate manual semantic review (all 43/43 answers inspected verbatim):**
@@ -169,13 +170,13 @@ All Phase 1–4.1 artifacts are preserved verbatim inside `artifacts/`.
 
 ### Phase 4.1 — Targeted Fixes & Verification Status
 Implemented in `src/retrieval/evidence_expander.py`, `src/generation/verifier.py`, `src/generation/prompts.py`, `src/generation/rag_pipeline.py`, and `src/config.py`:
-- **Live verified fixed (`artifacts/eval_phase4_1_targeted.json`, 768-token run):**
+- **Live verified fixed (`eval_details/eval_phase4_1_targeted.json` in private HF Dataset, 768-token run):**
   - `EV-05` (`FB-WLTH-015`): answered from actual **`Section 15`, `p. 6`** (`ver=True`, 1 valid cit)
   - `EV-10` (`PAY-ERR-1804`): fixed false abstention → **`U88` (`Mandate Insufficient Balance`)**, **`Section 18`, `p. 7`** (`ver=True`, 1 valid cit)
   - `EV-20` (`SAV-OPS-403`): `₹5,00,0` verbatim + customer warning + valid `[Citation: ...]` (`ver=True`, 1 valid cit)
   - `EV-23` (Loan Cancellation / Reversal Fee): `₹1,00,0` verbatim + customer warning + `3-day cooling period` + **0** `non-refundable` bleed (`ver=True`, 1 valid cit)
 - **Pending live verification (blocked by Groq RPD quota exhaustion):**
-  - `EV-12-CC-LUXE-FEE-FX`, `EV-25-PL-CONFLICT-FORECLOSURE-18M`, and `EV-28-PL-CODE-PLREG047` hit **`HTTP 429 — Limit 100/100 RPD`** on `openai/gpt-oss-120b` after raising `groq_max_tokens` to `1536` and suppressing duplicate `Index pointer only` tags (`artifacts/eval_phase4_1_final_verification.json`). These remain honestly documented as **pending live re-verification** once the Groq daily quota resets — no model substitution was performed.
+  - `EV-12-CC-LUXE-FEE-FX`, `EV-25-PL-CONFLICT-FORECLOSURE-18M`, and `EV-28-PL-CODE-PLREG047` hit **`HTTP 429 — Limit 100/100 RPD`** on `openai/gpt-oss-120b` after raising `groq_max_tokens` to `1536` and suppressing duplicate `Index pointer only` tags (`eval_details/eval_phase4_1_final_verification.json` in private HF Dataset). These remain honestly documented as **pending live re-verification** once the Groq daily quota resets — no model substitution was performed.
 
 ---
 
@@ -191,13 +192,9 @@ Implemented in `src/retrieval/evidence_expander.py`, `src/generation/verifier.py
 
 ## Streamlit Community Cloud & GitHub Deployment Readiness
 
-1. **Initialize Git & push** *(this workspace is not yet a git repository)*:
-   ```powershell
-   git init
-   git status  # verify .env, .streamlit/secrets.toml, .venv/, and artifacts/vector_store/ are ignored
-   git add .
-   git commit -m "Complete FinBase RAG Phases 1-5"
-   ```
+1. **Public GitHub repository (`main` branch):**
+   - Only sanitized source code, tests (**65 passed** locally with private corpus cached), configs, screenshot, and approved aggregate evaluation reports are tracked.
+   - Verify `.env`, `.streamlit/secrets.toml`, `.venv/`, `.cache/`, `.private_corpus_bundle/`, raw PDFs, derived chunks, and detailed per-question logs remain excluded by `.gitignore`.
 2. **Deploy on Streamlit Community Cloud:**
    - Main file path: `app.py`
    - Dependencies: `requirements.txt` (uses CPU-only PyTorch index for lightweight installs)
