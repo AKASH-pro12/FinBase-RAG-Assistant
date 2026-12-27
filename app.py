@@ -12,21 +12,9 @@ from typing import Any
 
 import streamlit as st
 
-from src.config import DOCUMENT_CATALOG, get_settings
-from src.generation.rag_pipeline import FinBaseRAGPipeline
-from src.retrieval.corpus_loader import CorpusLoadError, ensure_runtime_corpus, redact_secrets
-from src.schemas import RagResponse
-from src.ui.helpers import (
-    SAMPLE_QUESTIONS,
-    build_history_payload,
-    extract_warnings,
-    format_citation_rows,
-    format_friendly_error,
-    get_status_meta,
-)
-
 # ---------------------------------------------------------------------------
 # Secret bridge for Streamlit Community Cloud (safe, never logs/displays values)
+# MUST execute BEFORE importing `src.config` or any module reading Settings.
 # ---------------------------------------------------------------------------
 _SECRET_KEYS = (
     "GROQ_API_KEY",
@@ -42,14 +30,12 @@ _SECRET_KEYS = (
 
 
 def _sync_streamlit_secrets_to_env() -> None:
-    """Expose Streamlit Cloud secrets to `src.config.get_settings()` without touching config.py."""
+    """Expose non-empty top-level Streamlit Secrets to `os.environ` (precedence over stale env vars)."""
     try:
         secrets_obj = st.secrets
     except Exception:
         return
     for key in _SECRET_KEYS:
-        if os.getenv(key):
-            continue
         try:
             if key in secrets_obj:
                 val = str(secrets_obj[key]).strip()
@@ -60,6 +46,19 @@ def _sync_streamlit_secrets_to_env() -> None:
 
 
 _sync_streamlit_secrets_to_env()
+
+from src.config import DOCUMENT_CATALOG, get_settings
+from src.generation.rag_pipeline import FinBaseRAGPipeline
+from src.retrieval.corpus_loader import CorpusLoadError, ensure_runtime_corpus, redact_secrets
+from src.schemas import RagResponse
+from src.ui.helpers import (
+    SAMPLE_QUESTIONS,
+    build_history_payload,
+    extract_warnings,
+    format_citation_rows,
+    format_friendly_error,
+    get_status_meta,
+)
 
 # ---------------------------------------------------------------------------
 # Page setup & minimal FinTech styling

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -66,18 +66,28 @@ class Settings:
     chroma_collection_naive: str = os.getenv("CHROMA_COLLECTION_NAIVE", "finbase_naive")
     chroma_collection_canonical: str = os.getenv("CHROMA_COLLECTION_CANONICAL", "finbase_canonical")
 
-    embedding_model: str = os.getenv("EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5")
+    embedding_model: str = field(
+        default_factory=lambda: os.getenv("EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5")
+    )
     # BGE retrieval models recommend prepending this instruction to queries (not passages)
     bge_query_instruction: str = os.getenv(
         "BGE_QUERY_INSTRUCTION",
         "Represent this sentence for searching relevant passages: ",
     )
 
-    groq_api_key: str = os.getenv("GROQ_API_KEY", "").strip()
+    groq_api_key: str = field(
+        default_factory=lambda: os.getenv("GROQ_API_KEY", "").strip()
+    )
     # Leave default empty only when user explicitly wants to resolve via API, or fall back cleanly
-    groq_model: str = (os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b").strip()
-    groq_temperature: float = float(os.getenv("GROQ_TEMPERATURE") or "0.0")
-    groq_max_tokens: int = int(os.getenv("GROQ_MAX_TOKENS") or "1536")
+    groq_model: str = field(
+        default_factory=lambda: (os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b").strip()
+    )
+    groq_temperature: float = field(
+        default_factory=lambda: float(os.getenv("GROQ_TEMPERATURE") or "0.0")
+    )
+    groq_max_tokens: int = field(
+        default_factory=lambda: int(os.getenv("GROQ_MAX_TOKENS") or "1536")
+    )
 
     # Configurable hybrid retrieval & RRF parameters
     top_k_dense: int = int(os.getenv("TOP_K_DENSE", "10"))
